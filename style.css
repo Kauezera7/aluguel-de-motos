@@ -1,0 +1,100 @@
+:root {
+    --primary-color: #f39c12; /* Laranja Moto */
+    --dark-color: #2c3e50;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #333;
+}
+
+/* Navbar overrides */
+.navbar-brand {
+    letter-spacing: 1px;
+}
+
+.nav-link {
+    font-weight: 500;
+}
+
+.nav-link.active {
+    color: var(--primary-color) !important;
+}
+
+/* Hero Section */
+.hero-section {
+    min-height: 85vh;
+    background: linear-gradient(135deg, rgba(44, 62, 80, 0.9), rgba(243, 156, 18, 0.8)), url('images/hero-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    /* Fallback color if image is missing */
+    background-color: var(--dark-color); 
+}
+
+/* Buttons */
+.btn-primary {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    color: white;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    background-color: #d35400;
+    border-color: #d35400;
+    transform: translateY(-2px);
+}
+
+.btn-outline-light:hover {
+    color: var(--dark-color);
+    background-color: white;
+}
+
+/* Cards (Motos) */
+.card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    overflow: visible; /* Alterado para visible por causa do badge no plano */
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15) !important;
+}
+
+.card-img-placeholder {
+    position: relative;
+    background-color: #e9ecef;
+    color: #adb5bd;
+    overflow: hidden; /* Mantém a imagem contida */
+    border-top-left-radius: var(--bs-card-inner-border-radius);
+    border-top-right-radius: var(--bs-card-inner-border-radius);
+}
+
+/* Pricing Cards Specifics */
+#planos .card {
+    border-radius: 15px;
+}
+
+#planos .badge {
+    font-size: 0.9rem;
+    font-weight: 500;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+/* Transform scale for the highlighted plan on desktop */
+@media (min-width: 992px) {
+    .transform-scale {
+        transform: scale(1.05);
+        z-index: 2;
+    }
+    .transform-scale:hover {
+        transform: scale(1.08);
+    }
+}
+
+/* Smooth Scroll padding for fixed header */
+html {
+    scroll-padding-top: 80px;
+}
